@@ -3,7 +3,7 @@
  * Shows detailed information and results for a specific job
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { getJob } from '../services/api';
 
 const JobDetail = ({ jobId, onBack }) => {
@@ -12,7 +12,7 @@ const JobDetail = ({ jobId, onBack }) => {
   const [error, setError] = useState('');
   const [autoRefresh, setAutoRefresh] = useState(true);
 
-  const fetchJob = async () => {
+  const fetchJob = useCallback(async () => {
     try {
       const jobData = await getJob(jobId);
       setJob(jobData);
@@ -28,11 +28,11 @@ const JobDetail = ({ jobId, onBack }) => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [jobId]);
 
   useEffect(() => {
     fetchJob();
-  }, [jobId]);
+  }, [fetchJob]);
 
   // Auto-refresh for pending/processing jobs
   useEffect(() => {
@@ -43,7 +43,7 @@ const JobDetail = ({ jobId, onBack }) => {
     }, 3000); // Refresh every 3 seconds
 
     return () => clearInterval(interval);
-  }, [autoRefresh, jobId]);
+  }, [autoRefresh, fetchJob]);
 
   const getStatusBadge = (status) => {
     const badges = {
