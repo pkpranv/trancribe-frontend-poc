@@ -99,11 +99,13 @@ const JobList = ({ onSelectJob, refreshTrigger }) => {
                 <span className="truncate">{job.video_url}</span>
               </div>
 
-              <div className="job-topics">
-                <strong>Topics:</strong>{' '}
-                {job.topics.slice(0, 3).join(', ')}
-                {job.topics.length > 3 && ` +${job.topics.length - 3} more`}
-              </div>
+              {job.topics?.length > 0 && (
+                <div className="job-topics">
+                  <strong>Topics:</strong>{' '}
+                  {job.topics.slice(0, 3).join(', ')}
+                  {job.topics.length > 3 && ` +${job.topics.length - 3} more`}
+                </div>
+              )}
 
               <div className="job-date">
                 <small>Created: {formatDate(job.created_at)}</small>

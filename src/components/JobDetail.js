@@ -117,16 +117,18 @@ const JobDetail = ({ jobId, onBack }) => {
         </div>
       </div>
 
-      <div className="job-detail-section">
-        <h3>Topics to Analyze</h3>
-        <div className="topic-chips">
-          {job.topics.map((topic, index) => (
-            <span key={index} className="topic-chip">
-              {topic}
-            </span>
-          ))}
+      {job.topics?.length > 0 && (
+        <div className="job-detail-section">
+          <h3>Topics to Analyze</h3>
+          <div className="topic-chips">
+            {job.topics.map((topic, index) => (
+              <span key={index} className="topic-chip">
+                {topic}
+              </span>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       {job.status === 'failed' && job.error_message && (
         <div className="job-detail-section error-section">

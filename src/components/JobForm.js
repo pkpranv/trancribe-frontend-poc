@@ -36,11 +36,6 @@ const JobForm = ({ onJobCreated }) => {
       return;
     }
 
-    if (topics.length === 0) {
-      setError('Please add at least one topic');
-      return;
-    }
-
     setLoading(true);
 
     try {
@@ -105,7 +100,7 @@ const JobForm = ({ onJobCreated }) => {
               Add
             </button>
           </div>
-          <small>Add topics you want the video to cover (e.g., "Python basics")</small>
+          <small>Optionally add topics you want the video to cover (e.g., "Python basics")</small>
         </div>
 
         {topics.length > 0 && (
